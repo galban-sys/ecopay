@@ -1,0 +1,90 @@
+Run started:2026-12-11 04:51:15.149439+00:00
+
+Test results:
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\test_funcional.py:7:4
+6	    res = procesar_pago(50.0, "CTA-001", "CODIGO_ECO2026")
+7	    assert res["estado"] == "APROBADO"
+8	    saldo = debitar_saldo("CTA-001", 50.0)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\test_funcional.py:9:4
+8	    saldo = debitar_saldo("CTA-001", 50.0)
+9	    assert saldo >= 0
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\test_integracion.py:8:4
+7	    pago = procesar_pago(200.0, "CTA-001", "CODIGO_ECO2026")
+8	    assert pago["estado"] == "APROBADO"
+9	    saldo_nuevo = debitar_saldo("CTA-001", 200.0)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\test_integracion.py:10:4
+9	    saldo_nuevo = debitar_saldo("CTA-001", 200.0)
+10	    assert saldo_nuevo == 300.0
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\test_unitario.py:9:4
+8	    res = procesar_pago(150.0, "CTA-001", CODIGO_VALIDO)
+9	    assert res["estado"] == "APROBADO"
+10	    assert res["monto"] == 150.0
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\test_unitario.py:10:4
+9	    assert res["estado"] == "APROBADO"
+10	    assert res["monto"] == 150.0
+11	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\test_verificacion.py:7:4
+6	    res = procesar_pago(100.0, "CTA-001-TEST", "CODIGO_ECO2026")
+7	    assert res["cuenta"] == "CTA-001-TEST"
+8	
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 65
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 7
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 7
+Files skipped (1):
+	.\test_rendimiento.py (syntax error while parsing AST from file)
